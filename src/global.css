@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+
+  --bg-primary: #202123;
+  --bg-secondary: #212426;
+
+  --surface: #222527;
+  --surface-soft: rgba(255, 255, 255, 0.05);
+  --surface-strong: #232628;
+
+  --text-color: #f7f7f7;
+  --text-strong: #ffffff;
+  --text-muted: rgba(247, 247, 247, 0.7);
+  --text-soft: rgba(247, 247, 247, 0.5);
+
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+
+  --accent: #ffffff;
+  --accent-strong: #e0e0e0;
+  --accent-alt: #a0a0a0;
+  --accent-warm: #f0f0f0;
+  --accent-contrast: #202123;
+  --accent-glow: rgba(255, 255, 255, 0.25);
+
+  --control-bg: rgba(255, 255, 255, 0.05);
+  --control-hover: rgba(255, 255, 255, 0.1);
+  --control-active: rgba(255, 255, 255, 0.15);
+
+  --wallet-bg: rgba(255, 255, 255, 0.06);
+
+  --button-bg: #ffffff;
+  --button-text: #202123;
+
+  --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.4);
+  --shadow-strong: 0 28px 90px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 240px;
+  max-width: 100%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  font-size: 16px;
+
+  background: var(--bg-primary);
+}
+
+body {
+  width: 100%;
+  min-width: 240px;
+  max-width: 100%;
+  min-height: 100vh;
+
+  position: relative;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-color: var(--bg-primary);
+  color: var(--text-color);
+
+  border: none;
+  outline: none;
+}
+
+#root {
+  width: 100%;
+  min-width: 240px;
+  max-width: 100%;
+  min-height: 100vh;
+
+  position: relative;
+
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+
+/* Custom Scrollbar Global */
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #313131;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #464646;
+  border-radius: 0px;
+}

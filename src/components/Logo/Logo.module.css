@@ -1,0 +1,81 @@
+.logo {
+  --logo-image-size: 58px;
+  --logo-name-size: 1.58rem;
+  --logo-gap: 0px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--logo-gap);
+  width: fit-content;
+  max-width: 100%;
+  color: var(--text-strong);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logoMark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--logo-image-size);
+  height: var(--logo-image-size);
+  overflow: visible;
+}
+
+.logoImageLink {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: inherit;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logoImage {
+  display: block;
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.logoText {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: inherit;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logoImageLink:hover,
+.logoText:hover {
+  color: inherit;
+}
+
+.logoName {
+  display: inline-block;
+  color: currentColor;
+  font-size: var(--logo-name-size);
+  font-weight: 950;
+  letter-spacing: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 320px) {
+  .logo {
+    --logo-image-size: 50px;
+    --logo-name-size: 1.34rem;
+    --logo-gap: 2px;
+  }
+}

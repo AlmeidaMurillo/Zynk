@@ -1,0 +1,1068 @@
+.mainInner {
+  --dash-accent: #ff4d64;
+  --dash-accent-deep: #d43b4e;
+  --dash-blue: #5fc9ff;
+  --dash-gold: #f2c94c;
+  --dash-red: #ff4d64;
+  --dash-panel: color-mix(in srgb, var(--surface) 92%, var(--dash-accent) 8%);
+  --dash-panel-strong: color-mix(in srgb, var(--surface) 86%, var(--text-strong) 14%);
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 0 60px; /* Aumentado para dar espaço antes do Footer */
+}
+
+.mainInner :where(h1, h2, h3, p, span, strong, small, b, a, button, dd, dt, li) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mainInner :where(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mainInner :where(svg) {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  gap: 16px;
+  overflow: hidden;
+  min-height: 356px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--dash-accent) 12%, transparent), transparent 34%),
+    linear-gradient(180deg, var(--dash-panel-strong), var(--surface));
+  box-shadow: var(--shadow-soft);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--text-strong) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(180deg, color-mix(in srgb, var(--text-strong) 4%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(120deg, black, transparent 70%);
+  opacity: 0.45;
+}
+
+.heroCopy,
+.ticketPanel {
+  position: relative;
+  z-index: 1;
+}
+
+.heroCopy {
+  display: grid;
+  align-content: center;
+}
+
+.heroStatus,
+.ticketHeader,
+.featureTop,
+.challengeTop,
+.railTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kicker,
+.heroStatus > span:first-child,
+.ticketHeader span,
+.featureTop > span:last-child,
+.sectionHeader span,
+.challengeTop span,
+.railTitle span {
+  color: var(--text-soft);
+  font-size: 0.68rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.onlineBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--dash-accent) 38%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dash-accent) 12%, transparent);
+  color: var(--dash-accent);
+  font-size: 0.76rem;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.onlineBadge span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dash-accent) 16%, transparent);
+}
+
+.hero h1 {
+  max-width: 760px;
+  margin: 16px 0 0;
+  color: var(--text-strong);
+  font-size: 2.45rem;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  line-height: 1.62;
+}
+
+.heroActions,
+.walletActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.primaryAction,
+.secondaryAction,
+.featureCard button,
+.featureCard a,
+.marketAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 900;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.primaryAction {
+  background: var(--dash-accent);
+  color: #04140d;
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--dash-accent) 18%, transparent);
+}
+
+.secondaryAction {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  color: var(--text-strong);
+}
+
+.featureCard button,
+.featureCard a,
+.marketAction {
+  width: 100%;
+  background: var(--text-strong);
+  color: var(--bg-primary);
+}
+
+.primaryAction:hover,
+.secondaryAction:hover,
+.featureCard button:hover,
+.featureCard a:hover,
+.marketAction:hover {
+  transform: translateY(-1px);
+}
+
+.metricsStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 620px;
+  margin-top: 24px;
+}
+
+.metricsStrip div,
+.ticketGrid div,
+.challengeStats div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+
+.metricsStrip div {
+  display: grid;
+  gap: 4px;
+  min-height: 74px;
+  padding: 12px;
+}
+
+.metricsStrip strong {
+  color: var(--text-strong);
+  font-size: 1.05rem;
+  font-weight: 950;
+}
+
+.metricsStrip span {
+  color: var(--text-soft);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ticketPanel,
+.featureCard,
+.board,
+.walletCard,
+.livePanel,
+.safetyPanel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+.ticketPanel {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  padding: 18px;
+}
+
+.ticketHeader b,
+.challengeTop b {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dash-accent) 14%, transparent);
+  color: var(--dash-accent);
+  font-size: 0.72rem;
+  font-weight: 950;
+}
+
+.ticketPanel > strong {
+  color: var(--text-strong);
+  font-size: 1.55rem;
+  font-weight: 950;
+  line-height: 1.05;
+}
+
+.ticketPanel > p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ticketGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.ticketGrid div {
+  display: grid;
+  gap: 4px;
+  min-height: 68px;
+  padding: 10px;
+}
+
+.ticketGrid dt,
+.challengeStats dt {
+  color: var(--text-soft);
+  font-size: 0.7rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.ticketGrid dd,
+.challengeStats dd {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 0.9rem;
+  font-weight: 950;
+}
+
+.seatTrack {
+  display: grid;
+  gap: 8px;
+}
+
+.seatTrack > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.track,
+.cardTrack {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--control-bg);
+}
+
+.track span,
+.cardTrack span {
+  display: block;
+  width: var(--progress);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--dash-accent), var(--dash-blue));
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.featureCard {
+  display: grid;
+  gap: 12px;
+  min-height: 198px;
+  padding: 14px;
+}
+
+.featureIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--text-strong);
+  background: var(--control-bg);
+}
+
+.featureIcon.green {
+  color: var(--dash-accent);
+  background: color-mix(in srgb, var(--dash-accent) 14%, transparent);
+}
+
+.featureIcon.blue {
+  color: var(--dash-blue);
+  background: color-mix(in srgb, var(--dash-blue) 14%, transparent);
+}
+
+.featureIcon.gold {
+  color: var(--dash-gold);
+  background: color-mix(in srgb, var(--dash-gold) 15%, transparent);
+}
+
+.featureIcon.red {
+  color: var(--dash-red);
+  background: color-mix(in srgb, var(--dash-red) 14%, transparent);
+}
+
+.featureCard h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 1.05rem;
+  font-weight: 950;
+}
+
+.featureCard p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.featureCard button,
+.featureCard a {
+  align-self: end;
+  margin-top: auto;
+}
+
+.marketLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  gap: 14px;
+}
+
+.board {
+  padding: 14px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sectionHeader h2 {
+  margin: 5px 0 0;
+  color: var(--text-strong);
+  font-size: 1.28rem;
+  font-weight: 950;
+}
+
+.filterTabs {
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 1px;
+}
+
+.filterTabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.filterTabs .activeTab,
+.filterTabs button:hover {
+  border-color: color-mix(in srgb, var(--dash-accent) 42%, var(--line));
+  background: color-mix(in srgb, var(--dash-accent) 12%, transparent);
+  color: var(--text-strong);
+}
+
+.challengeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.challengeCard {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-primary) 50%, transparent);
+}
+
+.challengeCard h3 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 1rem;
+  font-weight: 950;
+}
+
+.challengeStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.challengeStats div {
+  display: grid;
+  gap: 4px;
+  min-height: 58px;
+  padding: 9px;
+}
+
+.rightRail {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.walletCard,
+.livePanel,
+.safetyPanel {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.railTitle {
+  justify-content: flex-start;
+}
+
+.railTitle svg {
+  color: var(--dash-accent);
+}
+
+.walletCard > strong {
+  color: var(--text-strong);
+  font-size: 1.65rem;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.walletCard p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.walletActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 2px;
+}
+
+.walletActions .primaryAction,
+.walletActions .secondaryAction {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+}
+
+.livePanel article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.livePanel strong {
+  color: var(--text-strong);
+  font-size: 0.88rem;
+}
+
+.livePanel p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.livePanel b {
+  color: var(--dash-accent);
+  font-size: 0.76rem;
+  font-weight: 950;
+  text-align: right;
+}
+
+.livePanel small {
+  grid-column: 2;
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  font-weight: 850;
+  text-align: right;
+}
+
+.safetyPanel ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safetyPanel li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.safetyPanel li svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--dash-accent);
+}
+
+@media (min-width: 1500px) {
+  .mainInner {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .mainInner {
+    width: 100%;
+    padding-top: 12px;
+  }
+
+  .hero,
+  .board,
+  .walletCard,
+  .livePanel,
+  .safetyPanel {
+    padding: 12px;
+  }
+
+  .hero h1 {
+    font-size: 1.72rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .heroStatus,
+  .sectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .heroActions,
+  .walletActions,
+  .metricsStrip,
+  .ticketGrid,
+  .featureGrid,
+  .challengeStats {
+    grid-template-columns: 1fr;
+  }
+
+  .heroActions {
+    display: grid;
+  }
+
+  .primaryAction,
+  .secondaryAction,
+  .featureCard button,
+  .featureCard a,
+  .marketAction {
+    width: 100%;
+  }
+
+  .featureCard {
+    min-height: 0;
+  }
+
+  .filterTabs {
+    width: 100%;
+  }
+}
+
+@media (max-width: 320px) {
+  .mainInner {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero {
+    padding: 11px;
+  }
+
+  .hero h1 {
+    margin-top: 12px;
+    font-size: 1.52rem;
+    line-height: 1.08;
+  }
+
+  .hero p,
+  .ticketPanel > p,
+  .featureCard p,
+  .walletCard p {
+    font-size: 0.82rem;
+  }
+
+  .metricsStrip div {
+    min-height: 62px;
+  }
+
+  .ticketPanel,
+  .featureCard,
+  .challengeCard,
+  .board,
+  .walletCard,
+  .livePanel,
+  .safetyPanel {
+    padding: 10px;
+  }
+
+  .ticketPanel > strong,
+  .walletCard > strong {
+    font-size: 1.32rem;
+  }
+
+  .sectionHeader h2 {
+    font-size: 1.12rem;
+  }
+
+  .primaryAction,
+  .secondaryAction,
+  .featureCard button,
+  .featureCard a,
+  .marketAction {
+    min-height: 38px;
+    padding: 0 9px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 260px) {
+  .mainInner {
+    width: 100%;
+  }
+
+  .hero,
+  .ticketPanel,
+  .featureCard,
+  .challengeCard,
+  .board,
+  .walletCard,
+  .livePanel,
+  .safetyPanel {
+    padding: 8px;
+  }
+
+  .hero h1 {
+    font-size: 1.36rem;
+  }
+
+  .hero p,
+  .ticketPanel > p,
+  .featureCard p,
+  .walletCard p,
+  .safetyPanel li {
+    font-size: 0.78rem;
+  }
+
+  .onlineBadge,
+  .filterTabs button,
+  .ticketHeader b,
+  .challengeTop b {
+    font-size: 0.68rem;
+  }
+
+  .featureTop,
+  .challengeTop,
+  .livePanel article {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .livePanel article {
+    display: flex;
+  }
+
+  .livePanel b,
+  .livePanel small {
+    text-align: left;
+  }
+}
+
+@media (max-width: 1180px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 310px);
+    gap: 18px;
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .hero h1 {
+    max-width: 480px;
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    max-width: 390px;
+    font-size: 0.82rem;
+  }
+
+  .ticketPanel {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCopy {
+    padding-right: 0;
+  }
+
+  .hero h1,
+  .hero p {
+    max-width: 100%;
+  }
+
+  .ticketPanel {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 22px 20px 18px;
+  }
+
+  .ticketPanel {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    max-width: 240px;
+    font-size: 1.48rem;
+  }
+
+  .hero p {
+    max-width: 250px;
+    font-size: 0.82rem;
+  }
+
+  .metricsStrip {
+    gap: 7px;
+  }
+
+  .metricsStrip span {
+    font-size: 0.58rem;
+  }
+
+  .featureCard {
+    grid-template-columns: 1fr;
+    min-height: 154px;
+    padding: 22px 20px;
+  }
+
+}
+
+@media (max-width: 320px) {
+  .mainInner {
+    gap: 10px;
+    padding-top: 10px;
+  }
+
+  .hero {
+    padding: 18px 16px 16px;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: 1.25rem;
+  }
+
+  .hero p {
+    max-width: 100%;
+    margin-top: 12px;
+    font-size: 0.74rem;
+  }
+
+  .heroActions {
+    margin-top: 24px;
+  }
+
+  .heroActions .primaryAction,
+  .featureCard a {
+    min-width: 104px;
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 0.62rem;
+  }
+
+  .metricsStrip {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .featureCard {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 18px 16px;
+  }
+
+  .featureCard h2 {
+    font-size: 0.98rem;
+  }
+
+  .featureCard p {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 260px) {
+  .hero,
+  .ticketPanel,
+  .featureCard,
+  .challengeCard,
+  .board,
+  .walletCard,
+  .livePanel,
+  .safetyPanel {
+    padding: 10px;
+  }
+
+  .hero h1 {
+    font-size: 1.12rem;
+  }
+
+  .hero p,
+  .ticketPanel > p,
+  .featureCard p,
+  .walletCard p {
+    font-size: 0.68rem;
+  }
+
+  .heroActions,
+  .walletActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .primaryAction,
+  .secondaryAction,
+  .featureCard a,
+  .marketAction {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .metricsStrip div:not(:last-child)::after {
+    display: none;
+  }
+
+  .ticketHeader,
+  .featureTop,
+  .challengeTop,
+  .livePanel article {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .heroStatus {
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .heroActions {
+    display: flex;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 260px) {
+  .primaryAction,
+  .secondaryAction,
+  .featureCard a,
+  .marketAction,
+  .ticketPanel .primaryAction {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .featureCard {
+    grid-template-columns: minmax(0, 1fr) minmax(86px, 120px);
+  }
+
+  .featureCard::after {
+    min-height: 120px;
+  }
+
+  .featureCard button,
+  .featureCard a {
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 320px) {
+  .featureCard {
+    grid-template-columns: minmax(0, 1fr) minmax(54px, 78px);
+  }
+
+  .featureCard::after {
+    display: block;
+    min-height: 90px;
+  }
+}
+
+@media (max-width: 760px) {
+  .featureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .metricsStrip,
+  .ticketGrid,
+  .featureGrid,
+  .challengeStats {
+    display: grid;
+  }
+
+  .metricsStrip {
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  }
+
+  .ticketGrid,
+  .challengeStats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 260px) {
+  .metricsStrip div:not(:last-child)::after {
+    display: block;
+  }
+
+  .featureCard {
+    grid-template-columns: minmax(0, 1fr) 48px;
+  }
+
+  .featureCard::after {
+    display: block;
+    min-height: 74px;
+  }
+}

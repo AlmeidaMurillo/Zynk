@@ -1,0 +1,147 @@
+.footer {
+  background: var(--bg-primary);
+  color: var(--text-color);
+  border-top: 1px solid var(--line);
+  overflow-x: hidden;
+}
+
+.footer :where(a, span, p, h2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.inner {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 58px 0 30px;
+}
+
+.internalFooter .inner {
+  width: var(--shell-content-width);
+}
+
+.brandBlock {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+  gap: 42px;
+  padding-bottom: 38px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brandBlock p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  padding: 34px 0;
+}
+
+.links div {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.links h2 {
+  margin: 0 0 4px;
+  color: var(--text-strong);
+  font-size: 0.86rem;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.links a,
+.links span {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--text-strong);
+}
+
+@media (min-width: 1500px) {
+  .inner {
+    width: min(1360px, calc(100% - 64px));
+  }
+
+  .internalFooter .inner {
+    width: var(--shell-content-width);
+  }
+}
+
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .inner {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .internalFooter .inner {
+    width: var(--shell-content-width);
+  }
+
+  .brandBlock,
+  .links {
+    grid-template-columns: 1fr;
+  }
+
+  .bottomBar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .internalFooter .inner {
+    width: var(--shell-content-width);
+  }
+}
+
+@media (max-width: 300px) {
+  .inner {
+    width: min(100% - 16px, 1180px);
+    padding-top: 42px;
+  }
+
+  .internalFooter .inner {
+    width: var(--shell-content-width);
+  }
+
+  .brandBlock {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 260px) {
+  .inner {
+    width: min(100% - 12px, 1180px);
+    padding-top: 36px;
+  }
+
+  .internalFooter .inner {
+    width: var(--shell-content-width);
+  }
+
+  .links {
+    gap: 24px;
+  }
+}
